@@ -7,12 +7,14 @@ import java.util.List;
 import java.util.UUID;
 
 public class Department extends ParentEntity implements DepartmentInterface {
+    University university = new University();
 
     List<Course> offeredCourses;
 
     public List<Course> getOfferedCourses() {
         return offeredCourses;
     }
+
 
     public void setOfferedCourses(List<Course> offeredCourses) {
         this.offeredCourses = offeredCourses;
@@ -62,6 +64,31 @@ public class Department extends ParentEntity implements DepartmentInterface {
         System.out.println(Constants.COURSE_NOT_FOUND);
         return new Course();
     }
+
+
+    public Boolean modifyDepartment(String deprtmentName, Department updatedDepatment) {
+        Department departmentToRemove = findDepartmentById(deprtmentName);
+        if (!departmentToRemove.getName().equals(null)) {
+            university.getDepartments().remove(departmentToRemove);
+            if (updatedDepatment.getName().equals(departmentToRemove.getId())) {
+                university.getDepartments().add(updatedDepatment);
+                System.out.println(Constants.COURSE_UPDATED_SUCCESSFULLY);
+                return true;
+            }
+        }
+        System.out.println(Constants.DEPARTMENT_UPDATED_SUCCESSFULLY);
+        return false;
+    }
+    public Department findDepartmentById(String deprtmentName) {
+        for (Department d : university.getDepartments()) {
+            if (d.getName().equals(deprtmentName)) {
+                return d;
+            }
+        }
+        System.out.println(Constants.DEPARTMENT_NOT_FOUND);
+        return new Department();
+    }
+
 
     @Override
     public String toString() {

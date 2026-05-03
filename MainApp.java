@@ -1,10 +1,15 @@
 package ObjectOrientedProgramming.OOPDemo;
 
 import ObjectOrientedProgramming.OOPDemo.Menu.Menu;
+import ObjectOrientedProgramming.OOPDemo.Services.CourseService;
+import ObjectOrientedProgramming.OOPDemo.Services.DepartmentService;
+import ObjectOrientedProgramming.OOPDemo.Services.TeacherService;
 import ObjectOrientedProgramming.OOPDemo.Services.UniversityService;
 import ObjectOrientedProgramming.OOPDemo.Utils.MenuMessages;
 
 import java.util.Scanner;
+
+
 
 public class MainApp {
 
@@ -29,16 +34,31 @@ public class MainApp {
                         uniMenuContinue = universityService.handleUniversityMenu(universityOption);
                     }
                 }
-                case 2 -> System.out.println("Department Menu");
+                case 2 -> {
+                    Boolean departmentMenuContinue = true;
+                    while(departmentMenuContinue){
+                        System.out.println(" *********** Department Menu ***********");
+                        System.out.println(MenuMessages.DEPARTMENT_MENU_MESSAGE);
+                        Integer departmentOption =input.nextInt();
+
+                        departmentMenuContinue = DepartmentService.handleDepartmentMenu((departmentOption));
+                    }
+                }
                 case 3 -> System.out.println("Teacher Menu");
+
+
                 case 4 -> System.out.println("Student Menu");
+
+
                 case 5 -> System.out.println("Course Menu");
+
+
                 case 6 -> {
                     System.out.println("Exit");
                     mainMenuContinue = false;
                 }
-                default -> System.out.println("Select a choice from the list");
             }
         }
     }
 }
+

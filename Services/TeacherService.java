@@ -1,13 +1,11 @@
 package ObjectOrientedProgramming.OOPDemo.Services;
 
-import ObjectOrientedProgramming.OOPDemo.Entities.Person;
 import ObjectOrientedProgramming.OOPDemo.Entities.Teacher;
 import ObjectOrientedProgramming.OOPDemo.Utils.Constants;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.util.UUID;
 
 public class TeacherService {
 

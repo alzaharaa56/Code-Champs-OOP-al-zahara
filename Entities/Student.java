@@ -44,4 +44,12 @@ public class Student extends Person implements StudentInterface {
 
         this.setCourseList(tempCourseList);
     }
+
+    public Course getOfferedCourses() {
+
+        return null;
+    }
+
+    public void setOfferedCourses(List<Course> courses) {
+    }
 }

@@ -3,6 +3,9 @@ package ObjectOrientedProgramming.OOPDemo.Utils;
 public class Constants {
 
     public static String COURSE_ADDED_SUCCESSFULLY = "Course has been added";
+    public static final String DEPARTMENT_UPDATED_FAILED = "Customize Toolbar…";
+    public static final String DEPARTMENT_NOT_FOUND = "DEPARTMENT_NOT_FOUND";
+    public static String DEPARTMENT_DELETED_SUCCESSFULLY = "Department has been updated";
     public static String COURSE_NOT_FOUND = "Course not found";
     public static String COURSE_UPDATED_SUCCESSFULLY = "Course has been updated";
     public static String COURSE_DELETED_SUCCESSFULLY = "Course has been deleted";
@@ -23,5 +26,6 @@ public class Constants {
     public static String PERSON_ENTER_PHONE_NUMBER = "Enter Phone Number: ";
     public static String PERSON_ENTER_ID_CARD = "Enter Id Card Number: ";
     public static String PERSON_ENTER_DATE_OF_BIRTH = "Enter Date of Birth: ";
-
+    public static String DEPARTMENT_DELETED_FAILED = "Department has been deleted";
+    public static String DEPARTMENT_UPDATED_SUCCESSFULLY = "Department has been updated";
 }
