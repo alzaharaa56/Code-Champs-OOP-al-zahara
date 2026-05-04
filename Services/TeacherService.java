@@ -14,7 +14,7 @@ public class TeacherService {
     static Integer counter = 1;
     static PersonService personService = new PersonService();
     static DepartmentService departmentService = new DepartmentService();
-    static CourseService courseService = new CourseService();
+    public static CourseService courseService = new CourseService();
     private static Scanner scanner;
     private static Student student;
 
