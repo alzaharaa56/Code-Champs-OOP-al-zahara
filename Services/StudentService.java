@@ -1,7 +1,9 @@
 package ObjectOrientedProgramming.OOPDemo.Services;
 
-import ObjectOrientedProgramming.OOPDemo.Entities.ParentEntity;
+import ObjectOrientedProgramming.OOPDemo.Entities.Course;
+import ObjectOrientedProgramming.OOPDemo.Entities.Department;
 import ObjectOrientedProgramming.OOPDemo.Entities.Student;
+import ObjectOrientedProgramming.OOPDemo.Entities.Teacher;
 import ObjectOrientedProgramming.OOPDemo.Utils.Constants;
 
 import java.util.ArrayList;
@@ -10,35 +12,39 @@ import java.util.Scanner;
 import java.util.UUID;
 
 public class StudentService {
-    static CourseService courseService = new CourseService();
-    static DepartmentService departmentService = new DepartmentService();
-    private static ParentEntity existingStu;
+    CourseService courseService = new CourseService();
+    DepartmentService departmentService = new DepartmentService();
+    PersonService personService = new PersonService();
+    Department department = new Department();
+    public List<Student> getStudent(){
 
+        if (UniversityService.university.getStudentList() == null) {
+            UniversityService.university.setStudentList(new ArrayList<>());
+        }
+        return UniversityService.university.getStudentList();
+    }
 
-    public static Student addNewStudent() {
+    public Student addNewStudent(){
         Scanner scanner = new Scanner(System.in);
         System.out.println(" ** Adding new Student **");
         //object student class
         Student student = new Student();
         student.setId(UUID.randomUUID());
 
-        System.out.println("Enter student Name: ");
-        String stdName = scanner.nextLine();
+        personService.addNewPerson(student);
 
-        System.out.println("Departments List");
-        UniversityService.university.displayDepartments();
+
 
         System.out.println("Enter Department: ");
-        student.setDepartment(departmentService.addNewDepartment());
-
-        student.setCourseList(student.getDepartment().getOfferedCourses());
+        String separtmentName = scanner.nextLine();
+        student.setDepartment(separtmentName);
+        student.setCourseList(courseService.addNewCourses());
         return student;
     }
 
-    public static List<Student> addNewStudents() {
+    public List<Student> addNewStudents(){
         Scanner scanner = new Scanner(System.in);
-        List<Student> studentsList = new ArrayList<>();
-
+        List<Student> studentsList = getStudent();
         Boolean continueFlag = true;
         while (continueFlag) {
             studentsList.add(addNewStudent());
@@ -50,85 +56,112 @@ public class StudentService {
         return studentsList;
     }
 
-    public static Student updateStudent(Object student) {
+    public void displayStudents(){
+        if(getStudent().isEmpty()){
+            System.out.println("There is no students");
+        }else{
+            for(Student std : getStudent()){
+                personService.displayPerson(std);
+            }
+        }
+
+    }
+    public void displayStudentsByName(){
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter department name to update:");
+        System.out.println("Enter student Name: ");
+        String name = scanner.nextLine();
+        for (Student std : getStudent()) {
+            if(std.getName().equalsIgnoreCase(name)){
+                personService.displayPerson(std);}else{
+                System.out.println(Constants.STUDENT_NOT_FOUND);
+
+            }
+        }
+
+    }
+
+    public Student updateStudent() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter student Name to update:");
         String name = scanner.nextLine();
 
-        Student existingDept = findStudentByName(name);
-        if (findStudentByName(name).equals(null)) {
-            System.out.println(Constants.DEPARTMENT_NOT_FOUND);
+        Student existingStudent = findStudentByName(name);
+
+        if (existingStudent == null) {
+            System.out.println("Student update has failed");
             return null;
         }
 
-        System.out.println("Enter new department name:");
-        String newName = scanner.nextLine();
+        System.out.println("Enter new Email:");
+        String email = scanner.nextLine();
 
-        Student updatedStu = new Student();
-        updatedStu.setId(existingStu.getId());
-        updatedStu.setName(newName);
-        updatedStu.setOfferedCourses(courseService.addNewCourses());
+        System.out.println("Enter new Phone Number:");
+        String phone = scanner.nextLine();
 
-        modifyStudent(name, updatedStu);
-        return updatedStu;
+        System.out.println("Enter new Courses:");
+        List<Course> newCourses = courseService.addNewCourses();
+
+        existingStudent.setEmail(email);
+        existingStudent.setPhoneNumber(phone);
+        existingStudent.setCourseList(newCourses);
+
+        System.out.println(Constants.STUDENT_UPDATED_SUCCESSFULLY);
+
+        return existingStudent;
     }
 
-    public static Boolean modifyStudent(String StudentName, Student updatedStudent) {
-        Student existingDept = findStudentByName(StudentName);
 
-        if (!existingDept.getId().equals(null)) {
-            existingDept.setName(updatedStudent.getName());
-            existingDept.registerCourse(updatedStudent.getOfferedCourses());
-            System.out.println(Constants.DEPARTMENT_UPDATED_SUCCESSFULLY);
-            return true;
-        }
 
-        System.out.println(Constants.DEPARTMENT_UPDATED_FAILED);
-        return false;
-    }
+    public Student findStudentByName(String stdName) {
 
-    private static Student findStudentByName(String StudentName) {
-
-        return null;
-    }
-
-    public Student findDepartmentByName(String departmentName) {
-        for (Student d : getStudent()) {
-            if (d.getName().equalsIgnoreCase(departmentName)) {
-                return d;
+        for (Student  stu: getStudent()) {
+            if (stu.getName().equalsIgnoreCase(stdName)) {
+                return stu;
             }
         }
-        System.out.println(Constants.DEPARTMENT_NOT_FOUND);
+
         return null;
     }
-
-    private Student[] getStudent() {
-        return null;
+    public Boolean removeStudent(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter Student Name to Remove: ");
+        Student StudentToRemove = findStudentByName(scanner.nextLine());
+        Boolean status = getStudent().remove(StudentToRemove);
+        System.out.println(status.equals(true){
+            (   Constants.STUDENT_DELETED_SUCCESSFULLY : Constants.STUDENT_DELETED_SUCCESSFULLY));
+        return status;}
     }
 
 
-    public static Boolean handleStudentMenu(Integer departmentOption) {
-
-
-        switch (departmentOption) {
+    public Boolean handleStudentMenu(Integer studentOptiopn) {
+        switch (studentOptiopn) {
             case 1 -> {
-                addNewStudents();
-
+                UniversityService.university.setStudentList(addNewStudents());
             }
             case 2 -> {
-
-                Object departments = null;
-                Object Student = null;
-                updateStudent(Student);
+                updateStudent();
             }
             case 3 -> {
+                removeStudent();
+
             }
 
             case 4 -> {
-                return false;
+                System.out.println(getStudent().size());
+                displayStudents();
             }
 
+            case 5 -> {
+                displayStudentsByName();
+            }
+            case 6->{
+                return false;
+            }
         }
         return true;
     }
+
+
+
 }

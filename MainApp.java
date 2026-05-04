@@ -1,10 +1,7 @@
 package ObjectOrientedProgramming.OOPDemo;
 
 import ObjectOrientedProgramming.OOPDemo.Menu.Menu;
-import ObjectOrientedProgramming.OOPDemo.Services.CourseService;
-import ObjectOrientedProgramming.OOPDemo.Services.DepartmentService;
-import ObjectOrientedProgramming.OOPDemo.Services.TeacherService;
-import ObjectOrientedProgramming.OOPDemo.Services.UniversityService;
+import ObjectOrientedProgramming.OOPDemo.Services.*;
 import ObjectOrientedProgramming.OOPDemo.Utils.MenuMessages;
 
 import java.util.Scanner;
@@ -16,6 +13,7 @@ public class MainApp {
 
     static Menu menu = new Menu();
     static Scanner input = new Scanner(System.in);
+    private static StudentService studentService;
 
     public static void main(String[] args) {
         UniversityService universityService = new UniversityService();
@@ -36,22 +34,50 @@ public class MainApp {
                 }
                 case 2 -> {
                     Boolean departmentMenuContinue = true;
-                    while(departmentMenuContinue){
+                    while (departmentMenuContinue) {
                         System.out.println(" *********** Department Menu ***********");
                         System.out.println(MenuMessages.DEPARTMENT_MENU_MESSAGE);
-                        Integer departmentOption =input.nextInt();
+                        Integer departmentOption = input.nextInt();
 
                         departmentMenuContinue = DepartmentService.handleDepartmentMenu((departmentOption));
                     }
                 }
-                case 3 -> System.out.println("Teacher Menu");
+                case 3 -> {
+                    System.out.println("Teacher Menu");
+                    {
+
+                        Boolean teachermenuContinu = true;
+                        while (teachermenuContinu) {
+                            System.out.println(" *********** Teacher Menu ***********");
+                            System.out.println(MenuMessages.TEACHER_MENU_MESSAGE);
+                            Integer teacherOption = input.nextInt();
+                            teachermenuContinu = TeacherService.handleTeacherMenu(teacherOption);
+                        }
+                    }
+                }
 
 
-                case 4 -> System.out.println("Student Menu");
+                case 4 ->{
+                    System.out.println("Student Menu");
+                
+                    Boolean Continue = true;
+                    while(Continue){
+                        System.out.println(" *********** Student Menu ***********");
+                        System.out.println(MenuMessages.STUDENT_MENU_MESSAGE);
+                        Integer studentOption =input.nextInt();
+                        Continue = studentService.handleStudentMenu(studentOption);
+                    }
+                }
 
 
-                case 5 -> System.out.println("Course Menu");
-
+                case 5 ->  {
+                    Boolean Continue = true;
+                    while(Continue){
+                        System.out.println(" *********** Course Menu ***********");
+                        System.out.println(MenuMessages.COURSE_MENU_MESSAGE);
+                        Integer CourseOption =input.nextInt();
+                        Continue = courseService.handleCourseMenu(CourseOption);
+                    }}
 
                 case 6 -> {
                     System.out.println("Exit");
@@ -61,4 +87,9 @@ public class MainApp {
         }
     }
 }
+
+
+
+
+
 

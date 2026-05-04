@@ -8,7 +8,7 @@ public class Person extends ParentEntity {
     private String email;
     private String idCard;
     private String dateOfBirth;
-    private Department department;
+    private String department;
     private List<Course> courseList;
 
     public String getPhoneNumber() {
@@ -43,11 +43,11 @@ public class Person extends ParentEntity {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public Department getDepartment() {
+    public String getDepartment() {
         return department;
     }
 
-    public void setDepartment(Department department) {
+    public void setDepartment(String department) {
         this.department = department;
     }
 

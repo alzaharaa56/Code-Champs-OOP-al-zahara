@@ -52,4 +52,7 @@ public class Student extends Person implements StudentInterface {
 
     public void setOfferedCourses(List<Course> courses) {
     }
+
+    public void setDepartment(String separtmentName) {
+    }
 }

@@ -1,6 +1,7 @@
 package ObjectOrientedProgramming.OOPDemo.Services;
 
 import ObjectOrientedProgramming.OOPDemo.Entities.Person;
+import ObjectOrientedProgramming.OOPDemo.Entities.Student;
 import ObjectOrientedProgramming.OOPDemo.Utils.Constants;
 
 import java.util.ArrayList;
@@ -10,7 +11,7 @@ import java.util.UUID;
 
 public class PersonService {
 
-    public Person addNewPerson() {
+    public Person addNewPerson(Student student) {
 
         Scanner scanner = new Scanner(System.in);
         Person person = new Person();
@@ -40,12 +41,16 @@ public class PersonService {
         Scanner scanner = new Scanner(System.in);
         Boolean continueFlag = true;
         while (continueFlag) {
-            personList.add(addNewPerson());
+            Student student = null;
+            personList.add(addNewPerson(student));
             System.out.println(Constants.INPUT_EXIT_CONTINUE_MESSAGE_PERSON);
             if (scanner.nextLine().equalsIgnoreCase("q")) {
                 continueFlag = false;
             }
         }
         return personList;
+    }
+
+    public void displayPerson(Student t) {
     }
 }

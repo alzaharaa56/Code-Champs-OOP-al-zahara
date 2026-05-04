@@ -3,9 +3,6 @@ package ObjectOrientedProgramming.OOPDemo.Utils;
 public class Constants {
 
     public static String COURSE_ADDED_SUCCESSFULLY = "Course has been added";
-    public static final String DEPARTMENT_UPDATED_FAILED = "Customize Toolbar…";
-    public static final String DEPARTMENT_NOT_FOUND = "DEPARTMENT_NOT_FOUND";
-    public static String DEPARTMENT_DELETED_SUCCESSFULLY = "Department has been updated";
     public static String COURSE_NOT_FOUND = "Course not found";
     public static String COURSE_UPDATED_SUCCESSFULLY = "Course has been updated";
     public static String COURSE_DELETED_SUCCESSFULLY = "Course has been deleted";
@@ -14,8 +11,19 @@ public class Constants {
     public static String COURSE_ALREADY_EXISTS = "Course is already added";
     public static String STUDENT_COURSE_REGISTERED = "Course has been registered for this student";
     public static String STUDENT_COURSE_NOT_REGISTERED = "Student course registration has failed";
+    public static String STUDENT_NOT_FOUND = "Student not Found";
+    public static String STUDENT_UPDATED_SUCCESSFULLY = "Student has been updated";
+    public static String STUDENT_UPDATED_FAILED = "Student update has failed";
+    public static String STUDENT_DELETED_SUCCESSFULLY = "Student has been deleted";
+    public static String STUDENT_DELETE_FAILED = "Student delete has failed";
     public static String TEACHER_COURSE_ASSIGNED = "Course has been assigned for this teacher";
+    public static String TEACHER_UPDATED_SUCCESSFULLY = "Teacher has been updated";
+    public static String TEACHER_UPDATED_FAILED = "Teacher update has failed";
     public static String TEACHER_NOT_COURSE_ASSIGNED = "Course assignment has failed";
+    public static String TEACHER_ADDED_SUCCESSFULLY = "Teacher has been added";
+    public static String TEACHER_NOT_FOUND = "Teacher not found";
+    public static String TEACHER_DELETED_SUCCESSFULLY = "Teacher has been deleted";
+    public static String TEACHER_DELETE_FAILED = "Teacher delete has failed";
     public static String INPUT_EXIT_CONTINUE_MESSAGE_COURSE = "Enter q to exit, press ENTER to continue for more courses";
     public static String INPUT_EXIT_CONTINUE_MESSAGE_DEPARTMENTS = "Enter q to exit, press ENTER to continue for more departments";
     public static String INPUT_EXIT_CONTINUE_MESSAGE_STUDENTS = "Enter q to exit, press ENTER to continue for more students";
@@ -25,7 +33,14 @@ public class Constants {
     public static String PERSON_ENTER_EMAIL = "Enter Email: ";
     public static String PERSON_ENTER_PHONE_NUMBER = "Enter Phone Number: ";
     public static String PERSON_ENTER_ID_CARD = "Enter Id Card Number: ";
+    public static String PERSON_ENTER_DEPARTMENT = "Enter Department Name: ";
+    public static String PERSON_ENTER_COURSE = "Enter Courses: ";
     public static String PERSON_ENTER_DATE_OF_BIRTH = "Enter Date of Birth: ";
-    public static String DEPARTMENT_DELETED_FAILED = "Department has been deleted";
     public static String DEPARTMENT_UPDATED_SUCCESSFULLY = "Department has been updated";
+    public static String DEPARTMENT_UPDATED_FAILED = "Department update has failed";
+    public static String DEPARTMENT_NOT_FOUND = "Department not found";
+    public static String DEPARTMENT_ADDED_SUCCESSFULLY = "Course has been added";
+    public static String DEPARTMENT_DELETED_SUCCESSFULLY = "Department has been updated";
+    public static String DEPARTMENT_DELETED_FAILED = "Department has been deleted";
+
 }

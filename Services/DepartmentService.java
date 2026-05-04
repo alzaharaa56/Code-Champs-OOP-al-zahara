@@ -23,7 +23,7 @@ public class DepartmentService {
     }
 
 
-    public static Department addNewDepartment() {
+    public static String addNewDepartment() {
         Scanner scanner = new Scanner(System.in);
         System.out.println("** Adding new department **");
 
