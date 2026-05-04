@@ -128,9 +128,8 @@ public class StudentService {
         System.out.println("Enter Student Name to Remove: ");
         Student StudentToRemove = findStudentByName(scanner.nextLine());
         Boolean status = getStudent().remove(StudentToRemove);
-        System.out.println(status.equals(true){
-            (   Constants.STUDENT_DELETED_SUCCESSFULLY : Constants.STUDENT_DELETED_SUCCESSFULLY));
-        return status;}
+        System.out.println(status.equals(true) ? Constants.STUDENT_DELETED_SUCCESSFULLY : Constants.STUDENT_DELETED_SUCCESSFULLY);
+        return status;
     }
 
 

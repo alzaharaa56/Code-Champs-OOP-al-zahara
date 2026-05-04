@@ -6,6 +6,7 @@ import ObjectOrientedProgramming.OOPDemo.Utils.MenuMessages;
 
 import java.util.Scanner;
 
+import static ObjectOrientedProgramming.OOPDemo.Services.TeacherService.courseService;
 
 
 public class MainApp {
@@ -76,6 +77,7 @@ public class MainApp {
                         System.out.println(" *********** Course Menu ***********");
                         System.out.println(MenuMessages.COURSE_MENU_MESSAGE);
                         Integer CourseOption =input.nextInt();
+                        CourseService courseService = null;
                         Continue = courseService.handleCourseMenu(CourseOption);
                     }}
 
